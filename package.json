@@ -1,0 +1,13 @@
+{
+  "name": "engenheiro-acc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Engenheiro de pista pessoal para Assetto Corsa Competizione",
+  "dependencies": {
+    "@capacitor/android": "^6.1.0",
+    "@capacitor/core": "^6.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.0"
+  }
+}

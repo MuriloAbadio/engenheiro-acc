@@ -1,0 +1,6 @@
+{
+  "appId": "com.murilo.engenheiroacc",
+  "appName": "Engenheiro ACC",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}

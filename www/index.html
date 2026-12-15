@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101c26">
+<title>Engenheiro ACC</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Engenheiro ACC</h1>
+    <p id="subtitulo" class="sub">Nenhuma sessão ativa</p>
+  </div>
+  <button id="btnNova" class="btn">Nova sessão</button>
+</header>
+
+<main>
+  <!-- Sessão -->
+  <section id="tab-sessao" class="aba ativa">
+    <form id="formSessao" class="painel" autocomplete="off">
+      <h2>Dados da sessão</h2>
+      <label>Pista<input name="pista" placeholder="Ex.: Monza" required></label>
+      <label>Carro<input name="carro" placeholder="Ex.: Ferrari 296 GT3" required></label>
+      <div class="linha">
+        <label>Clima
+          <select name="clima">
+            <option>Seco</option><option>Nublado</option><option>Chuva leve</option><option>Chuva forte</option>
+          </select>
+        </label>
+        <label>Temp. pista (°C)<input name="tpista" type="number" step="1" inputmode="numeric"></label>
+      </div>
+      <label>Tipo
+        <select name="tipo"><option>Treino livre</option><option>Classificação</option><option>Corrida</option></select>
+      </label>
+      <button class="btn grande" type="submit">Iniciar sessão</button>
+    </form>
+
+    <div class="painel">
+      <h2>Sessões salvas</h2>
+      <ul id="listaSessoes" class="lista"></ul>
+      <p id="vazioSessoes" class="vazio">Ainda não há sessões. Preencha os dados acima e toque em Iniciar sessão.</p>
+    </div>
+
+    <div class="painel">
+      <h2>Pressão alvo dos pneus (a quente, psi)</h2>
+      <div class="linha">
+        <label>Mínima<input id="pmin" type="number" step="0.1" inputmode="decimal"></label>
+        <label>Máxima<input id="pmax" type="number" step="0.1" inputmode="decimal"></label>
+      </div>
+      <p class="nota">Valores padrão de referência para GT3. Ajuste conforme o carro e a pista que você estiver usando.</p>
+    </div>
+  </section>
+
+  <!-- Voltas -->
+  <section id="tab-voltas" class="aba">
+    <form id="formVolta" class="painel" autocomplete="off">
+      <h2>Registrar volta</h2>
+      <label>Tempo da volta<input name="tempo" placeholder="1:45.321" inputmode="decimal" required></label>
+      <div class="linha tres">
+        <label>Setor 1<input name="s1" placeholder="0:32.100"></label>
+        <label>Setor 2<input name="s2" placeholder="0:41.250"></label>
+        <label>Setor 3<input name="s3" placeholder="0:31.971"></label>
+      </div>
+      <h3>Pressão dos pneus a quente (psi)</h3>
+      <div class="linha quatro">
+        <label>DE<input name="fl" type="number" step="0.1" inputmode="decimal"></label>
+        <label>DD<input name="fr" type="number" step="0.1" inputmode="decimal"></label>
+        <label>TE<input name="rl" type="number" step="0.1" inputmode="decimal"></label>
+        <label>TD<input name="rr" type="number" step="0.1" inputmode="decimal"></label>
+      </div>
+      <div class="linha">
+        <label>Consumo (L/volta)<input name="fuel" type="number" step="0.01" inputmode="decimal"></label>
+        <label class="check"><input name="valida" type="checkbox" checked> Volta válida</label>
+      </div>
+      <label>Observações<textarea name="nota" rows="2" placeholder="Subesterço na T1, travei na frenagem da chicane..."></textarea></label>
+      <button class="btn grande" type="submit">Salvar volta</button>
+    </form>
+
+    <div class="painel">
+      <h2>Voltas da sessão</h2>
+      <ul id="listaVoltas" class="lista"></ul>
+      <p id="vazioVoltas" class="vazio">Nenhuma volta registrada nesta sessão.</p>
+    </div>
+  </section>
+
+  <!-- Análise -->
+  <section id="tab-analise" class="aba">
+    <div class="painel destaque">
+      <p class="rotulo">Melhor volta</p>
+      <p id="melhor" class="tempo">--:--.---</p>
+      <p id="teorica" class="sub"></p>
+    </div>
+
+    <div class="grade">
+      <div class="painel pequeno"><p class="rotulo">Média (voltas limpas)</p><p id="media" class="valor">--</p></div>
+      <div class="painel pequeno"><p class="rotulo">Consistência</p><p id="consist" class="valor">--</p></div>
+      <div class="painel pequeno"><p class="rotulo">Voltas válidas</p><p id="nvalidas" class="valor">--</p></div>
+      <div class="painel pequeno"><p class="rotulo">Consumo médio</p><p id="consumo" class="valor">--</p></div>
+    </div>
+
+    <div class="painel">
+      <h2>Evolução das voltas</h2>
+      <canvas id="grafico" width="640" height="300"></canvas>
+    </div>
+
+    <div class="painel">
+      <h2>Pressão média dos pneus</h2>
+      <div id="pneus" class="pneus"></div>
+    </div>
+
+    <div class="painel">
+      <h2>Recado do engenheiro</h2>
+      <ul id="dicas" class="dicas"></ul>
+    </div>
+
+    <button id="btnCsv" class="btn">Exportar sessão em CSV</button>
+  </section>
+</main>
+
+<nav class="abas">
+  <button data-aba="sessao" class="ativa">Sessão</button>
+  <button data-aba="voltas">Voltas</button>
+  <button data-aba="analise">Análise</button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>

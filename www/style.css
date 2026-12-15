@@ -1,0 +1,72 @@
+:root{
+  --fundo:#101c26;
+  --painel:#192a38;
+  --painel2:#223648;
+  --linha:#2f475c;
+  --texto:#e8eef3;
+  --suave:#9db0bf;
+  --roxo:#b15cff;   /* melhor geral, como no painel de tempos */
+  --verde:#3ddc84;  /* melhor pessoal */
+  --amarelo:#f2c94c;/* mais lento */
+  --vermelho:#ff6b6b;
+  --raio:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--fundo);color:var(--texto);
+  font-family:"Bahnschrift","Arial Narrow","Roboto Condensed",system-ui,sans-serif;
+  font-size:16px;line-height:1.4;
+  padding:env(safe-area-inset-top) 0 calc(64px + env(safe-area-inset-bottom));
+}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 16px 8px}
+h1{font-size:1.5rem;font-weight:700;letter-spacing:.2px}
+h2{font-size:1.05rem;font-weight:600;margin-bottom:12px}
+h3{font-size:.95rem;font-weight:600;margin:14px 0 8px;color:var(--suave)}
+.sub{color:var(--suave);font-size:.9rem}
+main{padding:8px 16px 16px;max-width:640px;margin:0 auto}
+.aba{display:none}.aba.ativa{display:block}
+.painel{background:var(--painel);border:1px solid var(--linha);border-radius:var(--raio);padding:16px;margin-bottom:14px}
+.painel.destaque{border-left:5px solid var(--roxo)}
+.painel.pequeno{margin:0;padding:12px}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.rotulo{color:var(--suave);font-size:.85rem}
+.tempo{font-size:3rem;font-weight:700;color:var(--roxo);font-variant-numeric:tabular-nums;line-height:1.1;margin:4px 0}
+.valor{font-size:1.4rem;font-weight:700;font-variant-numeric:tabular-nums}
+label{display:block;font-size:.85rem;color:var(--suave);margin-bottom:10px}
+input,select,textarea{
+  display:block;width:100%;margin-top:4px;padding:10px 12px;
+  background:var(--painel2);color:var(--texto);border:1px solid var(--linha);border-radius:8px;
+  font:inherit;font-size:1rem
+}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--roxo);outline-offset:1px}
+.linha{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.linha.tres{grid-template-columns:repeat(3,1fr)}
+.linha.quatro{grid-template-columns:repeat(4,1fr)}
+.check{display:flex;align-items:center;gap:8px;margin-top:22px;color:var(--texto)}
+.check input{width:20px;height:20px;margin:0}
+.btn{background:var(--painel2);color:var(--texto);border:1px solid var(--linha);border-radius:8px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer}
+.btn.grande{width:100%;background:var(--roxo);border-color:var(--roxo);color:#17042b;padding:13px;font-size:1.05rem;margin-top:4px}
+.btn.perigo{color:var(--vermelho)}
+#btnCsv{width:100%;margin-bottom:14px}
+.lista{list-style:none}
+.lista li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--linha)}
+.lista li:last-child{border-bottom:0}
+.lista .info{flex:1;min-width:0}
+.lista .t{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.1rem}
+.lista .m{color:var(--suave);font-size:.82rem;overflow-wrap:anywhere}
+.lista .mini{background:none;border:0;color:var(--suave);font:inherit;padding:6px 8px;cursor:pointer}
+.t.best{color:var(--roxo)}.t.pb{color:var(--verde)}.t.slow{color:var(--amarelo)}.t.inv{color:var(--vermelho);text-decoration:line-through}
+.vazio,.nota{color:var(--suave);font-size:.88rem}
+.pneus{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pneu{background:var(--painel2);border-radius:8px;padding:10px;border-left:4px solid var(--linha)}
+.pneu.ok{border-left-color:var(--verde)}.pneu.alto{border-left-color:var(--vermelho)}.pneu.baixo{border-left-color:var(--amarelo)}
+.pneu b{display:block;font-size:1.2rem;font-variant-numeric:tabular-nums}
+.dicas{list-style:none}
+.dicas li{padding:10px 12px;background:var(--painel2);border-radius:8px;margin-bottom:8px;font-size:.95rem}
+canvas{width:100%;height:auto;display:block}
+.abas{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--painel);border-top:1px solid var(--linha);padding-bottom:env(safe-area-inset-bottom)}
+.abas button{flex:1;background:none;border:0;color:var(--suave);font:inherit;font-weight:600;padding:16px 0;cursor:pointer}
+.abas button.ativa{color:var(--roxo);box-shadow:inset 0 3px 0 var(--roxo)}
+@media (prefers-reduced-motion:no-preference){.aba.ativa{animation:entra .15s ease-out}}
+@keyframes entra{from{opacity:.4}to{opacity:1}}
